@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 منصة الملكات الاحترافية 🌸</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap');
+
+        :root { 
+            --primary: #a78bfa; --secondary: #f472b6; --bg: #fff5f8; 
+            --card: #fff0f6; --text: #4c1d95; --star-color: #6d28d9; 
+            --input-bg: #f3f0ff; --option-bg: #ffffff;
+            --check-btn-bg: #4c1d95; --check-btn-text: #ffffff;
+        }
+        .dark-mode { 
+            --bg: #1a0b2e; --card: #2d1b4e; --text: #f5f3ff; --primary: #c084fc; --star-color: #ffffff;
+            --input-bg: #3b2070; --option-bg: #4c1d95;
+            --check-btn-bg: #4c1d95; --check-btn-text: #ffffff; 
+        }
+
+        * { box-sizing: border-box; font-family: 'Cairo', sans-serif; transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        body { background: var(--bg); color: var(--text); margin: 0; padding-bottom: 120px; overflow-x: hidden; font-size: 16px; }
+
+        /* حركات النجوم المتطايرة الأصلية */
+        .stars-container { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+        .star { position: absolute; background: var(--star-color); border-radius: 50%; animation: extremeDance 5s infinite ease-in-out; opacity: 0.6; }
+        @keyframes extremeDance { 0%, 100% { transform: scale(1) translate(0,0); } 33% { transform: scale(1.5) translate(30px, -50px); } 66% { transform: scale(0.8) translate(-20px, 20px); } }
+
+        /* كارت الدخول بتفاصيله وحركاته */
+        #login-overlay { position: fixed; inset: 0; background: var(--bg); z-index: 2000; display: flex; align-items: center; justify-content: center; transition: 1s all ease-in-out; }
+        .login-card { background: var(--card); padding: 35px; border-radius: 50px; text-align: center; width: 90%; max-width: 400px; border: 4px solid var(--primary); animation: wobble 3s infinite; }
+        @keyframes wobble { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg) scale(1.02); } }
+        .welcome-title { display: inline-block; animation: welcomeDance 2s infinite ease-in-out; font-weight: 800; font-size: 22px; color: var(--text); }
+        @keyframes welcomeDance { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); color: var(--secondary); text-shadow: 0 0 10px var(--secondary); } }
+
+        input[type="text"], input[type="tel"] { 
+            width: 100%; padding: 14px; border-radius: 20px; border: 2px solid var(--primary); 
+            background: var(--input-bg); color: var(--text); text-align: center; font-weight: 800; outline: none; margin-top: 10px; 
+        }
+
+        .magic-enter-btn { 
+            width: 100%; padding: 16px; border-radius: 20px; border: none; color: white; font-weight: bold; font-size: 18px; cursor: pointer; margin-top: 25px;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%; animation: gradientMove 5s ease infinite;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        @keyframes gradientMove { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        /* التنقل العلوي والحركات */
+        .nav-scroll { display: flex; overflow-x: auto; gap: 10px; padding: 15px; background: var(--card); border-bottom: 3px solid var(--primary); scrollbar-width: none; }
+        .ch-btn { background: var(--option-bg); border: 2px solid var(--primary); padding: 8px 18px; border-radius: 15px; cursor: pointer; font-weight: 600; white-space: nowrap; animation: jelly 4s infinite; color: var(--text); }
+        @keyframes jelly { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(1.1, 0.9); } 60% { transform: scale(0.9, 1.1); } }
+        .ch-btn.active { background: var(--primary); color: white; transform: scale(1.1) !important; }
+
+        .main-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; padding: 15px; max-width: 600px; margin: auto; }
+        .main-btn { padding: 12px; border-radius: 15px; border: none; background: var(--secondary); color: white; font-weight: 800; cursor: pointer; animation: bounce 3s infinite; font-size: 14px; }
+
+        /* الأكورديون (الشرح) */
+        .accordion { background: var(--card); border-radius: 20px; margin-bottom: 10px; overflow: hidden; border: 1px solid var(--primary); }
+        .acc-header { padding: 15px; cursor: pointer; display: flex; justify-content: space-between; font-weight: bold; background: rgba(167, 139, 250, 0.1); }
+        .acc-header .arrow { transition: 0.4s; transform: rotate(0deg); }
+        .accordion.open .acc-header .arrow { transform: rotate(180deg); }
+        .acc-content { max-height: 0; padding: 0 15px; transition: 0.5s ease-out; overflow: hidden; line-height: 1.6; }
+        .accordion.open .acc-content { max-height: 1000px; padding: 15px; }
+
+        /* الاختبار والأسئلة */
+        .quiz-card { background: var(--card); padding: 25px; border-radius: 35px; border-right: 8px solid var(--secondary); border-left: 1px solid var(--primary); margin-bottom: 20px; }
+        .option-label { display: block; background: var(--option-bg); padding: 15px; border-radius: 15px; margin: 10px 0; border: 2px solid transparent; cursor: pointer; font-weight: 600; }
+        .option-label:has(input:checked) { border-color: var(--secondary); background: rgba(244, 114, 182, 0.1); }
+        
+        .feedback { display: none; padding: 15px; border-radius: 15px; margin-top: 15px; font-weight: 800; animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .correct-ans { background: #dcfce7 !important; color: #166534 !important; border: 2px solid #22c55e !important; }
+        .wrong-ans { background: #fee2e2 !important; color: #991b1b !important; border: 2px solid #ef4444 !important; }
+
+        .check-btn { width: 100%; padding: 18px; border-radius: 25px; border: 2px solid white; background: var(--check-btn-bg); color: var(--check-btn-text); font-weight: 900; font-size: 20px; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+
+        .score-display { display: none; background: var(--primary); color: white; padding: 12px 30px; border-radius: 50px; font-weight: 900; font-size: 20px; text-align: center; margin: 20px auto; width: fit-content; border: 4px solid var(--secondary); animation: pulseScore 2s infinite; }
+        
+        /* نظام الهدايا */
+        #gift-box { display: none; text-align: center; margin: 20px 0; cursor: pointer; animation: heartbeat 1.5s infinite; font-size: 60px; }
+        @keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+        
+        .celebration { position: fixed; top: -20px; z-index: 3000; animation: fall 3s linear forwards; font-size: 24px; pointer-events: none; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+        .footer { position: fixed; bottom: 15px; width: 100%; display: flex; justify-content: center; z-index: 1001; }
+        .bubble { background: var(--card); padding: 10px 25px; border-radius: 50px; border: 2px solid var(--secondary); display: flex; align-items: center; gap: 15px; width: 85%; animation: footerDance 4s infinite ease-in-out; }
+        .rotate-full { display: inline-block; font-size: 25px; cursor: pointer; animation: spinning 4s linear infinite; }
+        @keyframes spinning { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        
+        .whatsapp-float { display: none; position: fixed; bottom: 85px; left: 15px; z-index: 1002; }
+        .whatsapp-img { width: 50px; height: 50px; border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,0.3); cursor: pointer; }
+        
+        /* الجزء الخاص بالعملي (تعديل الحجم لـ 500px فقط مع الحفاظ على التنسيق) */
+        .practical-item { display: flex; flex-direction: column; background: var(--card); padding: 15px; border-radius: 25px; margin-bottom: 20px; border: 2px dashed var(--primary); gap: 15px; }
+        .prac-img { width: 100%; height: 500px; object-fit: cover; border-radius: 20px; border: 4px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .audio-btn { background: var(--primary); color: white; border: none; width: 55px; height: 55px; border-radius: 50%; cursor: pointer; font-size: 24px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px var(--primary); }
+    </style>
+  </head>
+<body>
+
+    <div id="stars" class="stars-container"></div>
+
+    <div id="login-overlay">
+        <div class="login-card">
+            <h2 class="welcome-title">🌸 يا أهلاً بالملكات 🌸</h2>
+            <input type="text" id="name" placeholder="الاسم الثلاثي">
+            <input type="tel" id="phone" placeholder="رقم الموبايل المصري" maxlength="11">
+            <button onclick="enter()" class="magic-enter-btn">دخول المنصة ✨</button>
+        </div>
+    </div>
+
+    <a href="https://wa.me/201000000000" id="whatsapp-btn" class="whatsapp-float" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" class="whatsapp-img" alt="WhatsApp">
+    </a>
+
+    <div class="nav-scroll">
+        <button class="ch-btn active" onclick="changeCh(1, this)">فصل 1 🌸</button>
+        <button class="ch-btn" onclick="changeCh(2, this)">فصل 2 ✨</button>
+        <button class="ch-btn" onclick="changeCh(3, this)">فصل 3 🎀</button>
+        <button class="ch-btn" onclick="changeCh(4, this)">فصل 4 🍭</button>
+        <button class="ch-btn" onclick="changeCh(5, this)">فصل 5 🦋</button>
+        <button class="ch-btn" onclick="changeCh(6, this)">فصل 6 🌈</button>
+        <button class="ch-btn" onclick="changeCh(7, this)">فصل 7 ❄️</button>
+        <button class="ch-btn" onclick="changeCh(8, this)">فصل 8 🎓</button>
+    </div>
+
+    <div class="main-tabs">
+        <button class="main-btn" onclick="show('study')">📖 الشرح</button>
+        <button class="main-btn" onclick="show('practical')" style="background:var(--primary)">🧪 العملي</button>
+        <button class="main-btn" onclick="show('quiz')" style="background:var(--check-btn-bg); color: var(--check-btn-text)">📝 الاختبار</button>
+    </div>
+
+    <div id="study-sec" class="content-sec" style="padding: 15px;">
+        <h3 id="ch-title" style="text-align: center;">محتوى الفصل الأول</h3>
+        <div id="ch-content-area">
+            </div>
+    </div>
+
+    <div id="practical-sec" class="content-sec" style="display:none; padding: 15px;">
+        <h3 style="text-align: center;">🎬 ركن التطبيق العملي</h3>
+        <div id="practical-content-area">
+            </div>
+    </div>
+
+    <div id="quiz-sec" class="content-sec" style="display:none; padding: 15px;">
+        <div id="top-score" class="score-display"></div>
+        
+        <div id="gift-box" onclick="openGift()">🎁</div>
+        
+        <form id="quiz-form"> 
+            <div id="quiz-questions-area">
+                </div>
+        </form>
+        
+        <button onclick="checkAnswers()" class="check-btn">تصحيح الاختبار ✅</button>
+        <div id="bottom-score" class="score-display" style="margin-bottom: 50px;"></div>
+    </div>
+
+    <div class="footer">
+        <div class="bubble">
+            <span class="rotate-full" onclick="window.scrollTo({top:0, behavior:'smooth'})">🌸</span>
+            <span id="footer-text" style="flex:1; text-align:center; font-weight:800;">تألقي دوماً! ✨</span>
+            <span id="theme-icon" class="rotate-full" onclick="toggleTheme()">☀️</span>
+        </div>
+    </div>
+      <script>
+        // 1. نظام النجوم والتحميل الأولي (كما هو بدون حذف)
+        window.onload = function() { 
+            if(document.getElementById('quiz-form')) document.getElementById('quiz-form').reset();
+            createStars();
+        };
+
+        function createStars() {
+            const sCont = document.getElementById('stars');
+            for(let i=0; i<40; i++) {
+                let s = document.createElement('div');
+                s.className = 'star';
+                s.style.width = s.style.height = (Math.random()*6+2)+'px';
+                s.style.left = Math.random()*100+'%'; 
+                s.style.top = Math.random()*100+'%';
+                sCont.appendChild(s);
+            }
+        }
+
+        // 2. ✨ مخزن البيانات العملاق (تمت الإضافة لكل فصل ليكون متميزاً)
+        const allChaptersData = {
+            1: {
+                footer: "بداية قوية في الفصل الأول! 🌸",
+                study: [{ title: "الدرس 1: التأسيس", content: "محتوى الشرح للفصل الأول.. تألقي يا ملكة! 🌸" }],
+                practical: [{ img: "https://via.placeholder.com/800x500/f472b6/ffffff?text=Practical+Ch1", title: "تطبيق الفصل الأول", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" }],
+                quiz: [{ q: "س1: هل أنتِ مستعدة لغزو المنهج؟", options: ["نعم ملكة 👑", "سأحاول"], answer: "correct" }]
+            },
+            2: {
+                footer: "أنتِ ملكة الفصل الثاني! ✨",
+                study: [{ title: "الدرس 1: الانطلاق", content: "محتوى مختلف تماماً للفصل الثاني.. الإبداع يبدأ هنا! ✨" }],
+                practical: [{ img: "https://via.placeholder.com/800x500/a78bfa/ffffff?text=Practical+Ch2", title: "تطبيق الفصل الثاني", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" }],
+                quiz: [{ q: "س1: ما هو شعورك تجاه الفصل الثاني؟", options: ["حماس شديد ✨", "قلق بسيط"], answer: "correct" }]
+            },
+            3: { footer: "تألقي في الفصل الثالث! 🎀", study: [{title:"درس 3", content:"محتوى 3"}], practical: [{img:"https://via.placeholder.com/800x500/f472b6/ffffff", title:"عملي 3", audio:""}], quiz: [{q:"سؤال 3", options:["أ","ب"], answer:"correct"}] },
+            4: { footer: "الفصل الرابع.. طريقك للقمة! 🍭", study: [{title:"درس 4", content:"محتوى 4"}], practical: [{img:"https://via.placeholder.com/800x500/a78bfa/ffffff", title:"عملي 4", audio:""}], quiz: [{q:"سؤال 4", options:["أ","ب"], answer:"correct"}] },
+            5: { footer: "نصف المشوار انتهى.. استمري! 🦋", study: [{title:"درس 5", content:"محتوى 5"}], practical: [{img:"https://via.placeholder.com/800x500/f472b6/ffffff", title:"عملي 5", audio:""}], quiz: [{q:"سؤال 5", options:["أ","ب"], answer:"correct"}] },
+            6: { footer: "الفصل السادس.. اقترب الحلم! 🌈", study: [{title:"درس 6", content:"محتوى 6"}], practical: [{img:"https://via.placeholder.com/800x500/a78bfa/ffffff", title:"عملي 6", audio:""}], quiz: [{q:"سؤال 6", options:["أ","ب"], answer:"correct"}] },
+            7: { footer: "أنتِ أسطورة الفصل السابع! ❄️", study: [{title:"درس 7", content:"محتوى 7"}], practical: [{img:"https://via.placeholder.com/800x500/f472b6/ffffff", title:"عملي 7", audio:""}], quiz: [{q:"سؤال 7", options:["أ","ب"], answer:"correct"}] },
+            8: { footer: "الفصل الأخير.. مبروك التخرج! 🎓", study: [{title:"درس 8", content:"محتوى 8"}], practical: [{img:"https://via.placeholder.com/800x500/a78bfa/ffffff", title:"عملي 8", audio:""}], quiz: [{q:"سؤال 8", options:["أ","ب"], answer:"correct"}] }
+        };
+
+        // 3. دالة الدخول (كما هي بدون حذف مع حركاتها)
+        function enter() {
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            if (name.split(/\s+/).length < 3) return alert("من فضلك اكتبي اسمك الثلاثي! 🌸");
+            if (!/^(010|011|012|015)[0-9]{8}$/.test(phone)) return alert("من فضلك رقم موبايل مصري صحيح! ✨");
+            const ov = document.getElementById('login-overlay');
+            ov.style.transform = 'scale(0) rotate(720deg)'; 
+            ov.style.opacity = '0';
+            document.getElementById('whatsapp-btn').style.display = 'block';
+            setTimeout(() => {
+                ov.style.display = 'none';
+                changeCh(1, document.querySelector('.ch-btn'));
+            }, 1000);
+        }
+
+        // 4. دالة تبديل الفصول (بدون حذف، إضافة التميز لكل فصل)
+        function changeCh(num, btn) {
+            document.querySelectorAll('.ch-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('ch-title').innerText = "محتوى الفصل " + num;
+            const data = allChaptersData[num];
+            if (!data) return;
+
+            document.getElementById('footer-text').innerText = data.footer;
+
+            // تحديث الشرح
+            document.getElementById('ch-content-area').innerHTML = data.study.map(s => `
+                <div class="accordion">
+                    <div class="acc-header" onclick="toggleAcc(this)">${s.title} <span class="arrow">▼</span></div>
+                    <div class="acc-content">${s.content}</div>
+                </div>
+            `).join('');
+
+            // تحديث العملي (صور عملاقة 500px وصوت)
+            document.getElementById('practical-content-area').innerHTML = data.practical.map((p, i) => `
+                <div class="practical-item">
+                    <img src="${p.img}" class="prac-img">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <b>${p.title}</b>
+                        <button class="audio-btn" onclick="playAudio('aud${num}_${i}')">🎙️</button>
+                    </div>
+                    <audio id="aud${num}_${i}" src="${p.audio}"></audio>
+                </div>
+            `).join('');
+
+            // تحديث الاختبار
+            document.getElementById('quiz-questions-area').innerHTML = data.quiz.map((q, i) => `
+                <div class="quiz-card">
+                    <p><b>${q.q}</b></p>
+                    ${q.options.map(opt => `<label class="option-label"><input type="radio" name="q${i}" value="${opt===q.options[0]?'correct':'wrong'}"> ${opt}</label>`).join('')}
+                    <div class="feedback" id="f${i}"></div>
+                </div>
+            `).join('');
+
+            document.getElementById('top-score').style.display = 'none';
+            document.getElementById('gift-box').style.display = 'none';
+        }
+
+        // 5. وظائف التحكم والهدية الثلاثية (بدون حذف)
+        function show(id) {
+            document.querySelectorAll('.content-sec').forEach(s => s.style.display = 'none');
+            document.getElementById(id + '-sec').style.display = 'block';
+        }
+
+        function toggleAcc(header) { header.parentElement.classList.toggle('open'); }
+        function playAudio(id) { const a = document.getElementById(id); a.paused ? a.play() : a.pause(); }
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            document.getElementById('theme-icon').innerText = document.body.classList.contains('dark-mode') ? "🌙" : "☀️";
+        }
+
+        function checkAnswers() {
+            const cards = document.querySelectorAll('.quiz-card');
+            let score = 0; let answered = 0;
+            cards.forEach((card, i) => {
+                const sel = card.querySelector('input:checked');
+                const feed = document.getElementById('f'+i);
+                if (sel) {
+                    answered++;
+                    if (sel.value === 'correct') { score++; feed.className="feedback correct-ans"; feed.innerText="✅ صح!"; }
+                    else { feed.className="feedback wrong-ans"; feed.innerText="❌ حاولي تاني!"; }
+                    feed.style.display = "block";
+                }
+            });
+
+            if (answered < cards.length) return alert("حلي كل الأسئلة أولاً! ✨");
+
+            // عرض النتيجة والهدية الثلاثية
+            document.getElementById('top-score').innerText = `نتيجتك: ${score} من ${cards.length} 🏆`;
+            document.getElementById('top-score').style.display = "block";
+            
+            const gift = document.getElementById('gift-box');
+            gift.style.display = "block";
+            const percent = (score / cards.length) * 100;
+            
+            if(percent === 100) { gift.innerText = "🎁"; createCelebration('full'); }
+            else if(percent >= 50) { gift.innerText = "🛍️"; createCelebration('half'); }
+            else { gift.innerText = "✉️"; } // الظرف للتشجيع
+
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function openGift() {
+            const g = document.getElementById('gift-box').innerText;
+            let m = (g==="🎁") ? "🥇 مبروك! نتيجتك كاملة وتستحقي التكريم!" : (g==="🛍️") ? "🛍️ شنطة الهدايا! نجاح جميل، استمري!" : "✉️ رسالة ليكي: 'أنتِ ذكية.. المرة الجاية هتكوني أحسن!'";
+            alert("✨ مفاجأة الملكة: \n" + m);
+        }
+
+        function createCelebration(type) {
+            let icons = (type === 'full') ? ['🎉', '👑', '✨', '🏆'] : ['🌸', '💖', '⭐'];
+            for(let i=0; i<30; i++) {
+                const c = document.createElement('div');
+                c.className = 'celebration';
+                c.innerText = icons[Math.floor(Math.random()*icons.length)];
+                c.style.left = Math.random() * 100 + 'vw';
+                document.body.appendChild(c);
+                setTimeout(() => c.remove(), 3000);
+            }
+        }
+    </script>
+</body>
+</html>
+    
