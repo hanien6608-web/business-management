@@ -276,3 +276,29 @@ input[type="text"]:focus, input[type="tel"]:focus { border-color: var(--secondar
         transform: none !important;
     }
 }
+.page-identity {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 16px 8px;
+    text-align: center;
+}
+
+.platform-title {
+    margin: 0;
+    color: var(--text);
+    font-size: clamp(22px, 4vw, 30px);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.overlay-identity {
+    position: absolute;
+    top: 12px;
+    left: 16px;
+    right: 16px;
+    z-index: 2;
+    text-align: center;
+    pointer-events: none;
+}
